@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance</title>
+  <meta name="description" content="SCENARIO conditions a video diffusion model on a structured physical scene: 3D geometry, physical parameters and simulated object trajectories.">
+  <meta property="og:title" content="SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance">
+  <meta property="og:description" content="Video generation guided by structured physical scenes of 3D geometry, physical parameters and object motion trajectories.">
+  <link rel="canonical" href="https://scenario-video.github.io/">
+  <meta name="theme-color" content="#070b14">
+  <!-- Share previews need absolute URLs -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scenario-video.github.io/">
+  <meta property="og:site_name" content="SCENARIO">
+  <meta property="og:image" content="https://scenario-video.github.io/static/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SCENARIO: one-factor sweeps of restitution, friction and mass">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance">
+  <meta name="twitter:description" content="Video generation guided by structured physical scenes of 3D geometry, physical parameters and object motion trajectories.">
+  <meta name="twitter:image" content="https://scenario-video.github.io/static/images/og-card.jpg">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+  <script>
+    // Large screens: scale the whole page (see "Large screens" in style.css) by how much
+    // bigger the window is than a ~1760x860 desktop, so it fills 2K/4K screens at any
+    // window size. Runs before first paint; the CSS media steps are the no-JS fallback.
+    (function () {
+      var root = document.documentElement;
+      function fit() {
+        var zoom = Math.min((root.clientWidth || innerWidth) / 1760, innerHeight / 860);
+        root.style.setProperty("--page-zoom", zoom < 1.15 ? "1" : Math.min(zoom, 2.6).toFixed(3));
+      }
+      fit();
+      addEventListener("resize", fit);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=22">
+  <link rel="stylesheet" href="static/css/sketch.css?v=3">
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top"><span class="nav-dot"></span>SCENARIO</a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#lens-sec">Scene</a>
+    <a href="#method">Method</a>
+    <a href="#data">Data</a>
+    <a href="#results">Results</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="wall-shade" aria-hidden="true"></div>
+
+  <div class="hero-card">
+    <h1 class="title">SCENARIO</h1>
+    <p class="acronym">physical <b>SCEN</b>e-guided controll<b>A</b>ble video gene<b>R</b>at<b>IO</b>n</p>
+    <p class="subtitle">Physically Controllable Video Generation<br class="br-lg"> with Physical Scene Guidance</p>
+    <p class="tagline">Precisely control physical parameters in generated videos.</p>
+
+    <div class="authors">
+      <span>Conghan Yue<sup>1</sup></span>
+      <span>Yuanjie Chen<sup>1</sup></span>
+      <span>Songlin Fan<sup>1</sup></span>
+      <span>Yue Han<sup>1</sup></span>
+      <span>WeiYao Zhang<sup>1</sup></span>
+      <span>Chenchi Luo<sup>2</sup></span>
+      <span>Zhineng Chen<sup>1,&dagger;</sup></span>
+    </div>
+    <div class="affil">
+      <span><sup>1</sup>Fudan University</span>
+      <span><sup>2</sup>China Mobile Shanghai ICT Co., Ltd</span>
+      <span><sup>&dagger;</sup>Corresponding author</span>
+    </div>
+
+    <div class="links">
+      <!-- When the paper is public: set href, then remove aria-disabled and the .soon badge. -->
+      <a class="btn btn-primary" href="#" data-todo="paper" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Paper
+        <span class="soon">Soon</span>
+      </a>
+      <a class="btn" href="#" data-todo="arxiv" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        arXiv
+        <span class="soon">Soon</span>
+      </a>
+      <a class="btn" href="https://github.com/Hammour-steak/SCENARIO-Data">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+        Code &amp; Data
+      </a>
+      <a class="btn" href="https://huggingface.co/datasets/Hammour/SCENARIO-Data">
+        <span class="hf" aria-hidden="true">🤗</span>
+        Dataset
+      </a>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#lens-sec" aria-label="Scroll down"><span></span></a>
+</section>
+
+<main>
+
+<!-- ======================= PHYSICAL LENS ======================= -->
+<section class="sec sec-dark" id="lens-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Physical scene</h2>
+      <p class="lede">Every video is a physical scene underneath: 3D geometry, moving object surfaces, and the local relations between them.</p>
+    </div>
+
+    <div class="lens" id="lens">
+      <div class="lens-stage">
+        <canvas aria-label="Ground-truth video morphing into its physical-scene point cloud"></canvas>
+        <div class="lens-loading" data-loading><span></span></div>
+      </div>
+
+      <div class="lens-bar">
+        <div class="lens-left">
+          <div class="seg" role="group" aria-label="View">
+            <button class="active" data-mode="auto">Auto</button>
+            <button data-mode="video">Video</button>
+            <button data-mode="scene">Scene</button>
+          </div>
+          <button class="icon-btn" data-play aria-label="Pause"><span class="i-pause"></span></button>
+        </div>
+        <span class="phase" data-phase data-state="free">Free flight</span>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="lg"><i style="--c:#94a3b8"></i>Environment</span>
+      <span class="lg"><i style="--c:#78c8ff"></i>Object surface</span>
+      <span class="lg"><i style="--c:#ff7a45"></i>Object ↔ environment</span>
+      <span class="lg"><i style="--c:#ffc44b"></i>Object ↔ object</span>
+    </div>
+
+    <div class="cases" role="tablist" aria-label="Scenes">
+      <!-- base videos of SCENARIO-Data; sample IDs in static/pointcloud/<case>.json -->
+      <button class="case active" data-case="035_2obj_base">Head-on</button>
+      <button class="case" data-case="bounce">Bounce</button>
+      <button class="case" data-case="wall">Into a wall</button>
+      <button class="case" data-case="ramp">Down a ramp</button>
+      <button class="case" data-case="ballbox">Ball and box</button>
+      <button class="case" data-case="edge">Off the edge</button>
+      <button class="case" data-case="three">Three objects</button>
+      <button class="case" data-case="balls">Three balls</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ABSTRACT ======================= -->
+<section class="sec" id="abstract">
+  <div class="wrap narrow">
+    <div class="sec-head">
+      <h2>Abstract</h2>
+    </div>
+    <div class="abstract">
+      <p>Physically controllable video generation requires precise control over the motion and physical interactions of objects. Most existing methods are conditioned on motion and geometry and constrain only <em>where</em> objects move. Even though other methods add physical parameters for more precise control, these parameters alone cannot determine the actual interaction, because the interaction also depends on the scene relations between an object and its surroundings. To fill this gap, we propose <b>SCENARIO</b>, a video generation framework guided by structured physical scenes of 3D geometry, physical parameters, and object motion trajectories. Using these trajectories as spatiotemporal anchors, it extracts local scene relations, jointly encodes them with the physical parameters, and injects the features into a pretrained video diffusion backbone. To learn precise physical control, we build a data pipeline that strictly aligns visual assets with collision geometry and renders over 100K videos of rigid-body interactions in one-factor sweeps. To measure this control, we establish SCENARIO-Bench and the <em>One-Factor Physics Sweep</em> protocol, which compare generated and ground-truth responses to one-parameter changes. SCENARIO outperforms prior methods on multiple benchmarks in video quality and object-region fidelity and matches the ground-truth responses most closely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= METHOD ======================= -->
+<section class="sec sec-tint" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Method</h2>
+    </div>
+    <figure class="card fig">
+      <img src="static/images/framework.png" alt="Overview of the SCENARIO framework" loading="lazy">
+    </figure>
+    <div class="steps">
+      <div class="step">
+        <span class="step-i">1</span>
+        <h3>Physical scene</h3>
+        <p>Simulated surface points become spatiotemporal anchors.</p>
+      </div>
+      <div class="step">
+        <span class="step-i">2</span>
+        <h3>Local relations</h3>
+        <p>Each anchor attends to nearby geometry and other objects.</p>
+      </div>
+      <div class="step">
+        <span class="step-i">3</span>
+        <h3>Token-aligned injection</h3>
+        <p>Both streams enter every DiT block through zero-initialized heads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DATA ======================= -->
+<section class="sec" id="data">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Data</h2>
+    </div>
+
+    <ul class="stats" aria-label="Dataset size">
+      <li><b>101,452</b><span>rendered videos</span></li>
+      <li><b>7,804</b><span>one-factor sweep groups</span></li>
+      <li><b>1 + 12</b><span>base + sweep videos per group</span></li>
+      <li><b>1–3</b><span>dynamic objects per scene</span></li>
+    </ul>
+
+    <div class="seg res-tabs" id="groupTabs" role="group" aria-label="Sweep groups"></div>
+    <figure class="card group-card" id="group">
+      <div class="group-grid" id="groupGrid" role="group" aria-label="One sweep group: each row changes mass, friction or restitution of one object; the middle column is the base video"></div>
+    </figure>
+
+    <ol class="pipeline">
+      <li>
+        <span class="pl-i">1</span>
+        <h3>Sample scenes</h3>
+        <p>One to three objects on tables, ramps, billiards, pinball boards and marble runs, from 136 models, 95 materials and 509 HDR environments.</p>
+      </li>
+      <li>
+        <span class="pl-i">2</span>
+        <h3>Simulate what is rendered</h3>
+        <p>PyBullet and Blender share one metric scale and the same collision geometry, so contacts show neither interpenetration nor floating.</p>
+      </li>
+      <li>
+        <span class="pl-i">3</span>
+        <h3>Check every stage</h3>
+        <p>Scenes that break the laws of mechanics, miss a planned contact or hide an object from the camera are replaced by a new sample of the same type.</p>
+      </li>
+      <li>
+        <span class="pl-i">4</span>
+        <h3>Sweep one factor</h3>
+        <p>Mass, sliding friction or restitution of one object takes four values around the base while everything else stays fixed.</p>
+      </li>
+    </ol>
+    <!-- SCENARIO-Bench and the One-Factor Physics Sweep score (paper, Sec. "SCENARIO-Bench and Evaluation Protocol") -->
+    <div class="bench" id="metric">
+      <div class="bench-head">
+        <h3>SCENARIO-Bench &amp; the sweep score</h3>
+        <p>60 test groups, 180 videos. When one physical parameter changes, does the generated motion change the way the real one does?</p>
+      </div>
+      <div class="card bench-card" id="sweepDemo">
+        <div class="bench-stage">
+          <svg id="sweepViz" viewBox="0 0 520 236" role="img" aria-label="A ball bounces along three trajectories: the base video, the ground-truth variant and the generated variant. Arrows from the base ball show the ground-truth offset and the generated offset."></svg>
+          <ul class="bench-key">
+            <li class="k-base"><span>base</span></li>
+            <li class="k-gt"><span>ground truth · Δ<b>p</b></span></li>
+            <li class="k-gen"><span>generated · Δ<b>p̂</b></span></li>
+          </ul>
+        </div>
+        <div class="bench-math">
+          <p class="eq" role="math" aria-label="S equals the maximum of 0 and 1 minus the root mean square of delta p hat minus delta p, divided by the maximum of the root mean square of delta p and one pixel">
+            <span class="eq-var">S</span><span class="eq-op">=</span><span class="eq-fn">max</span><span class="eq-paren">(</span>0<span class="eq-sep">,</span>&nbsp;1<span class="eq-minus">−</span><span class="eq-frac"><span class="eq-num"><span class="eq-sqrt"><span class="eq-rad">⟨‖Δ<b>p̂</b><span class="eq-minus">−</span>Δ<b>p</b>‖<sup>2</sup>⟩</span></span></span><span class="eq-den"><span class="eq-fn">max</span>(<span class="eq-sqrt"><span class="eq-rad">⟨‖Δ<b>p</b>‖<sup>2</sup>⟩</span></span><span class="eq-sep">,</span>&nbsp;1&thinsp;px)</span></span><span class="eq-paren">)</span>
+          </p>
+          <div class="bench-ctrl">
+            <label for="sweepResp">Drag: how the generated video responds</label>
+            <input type="range" id="sweepResp" min="0" max="140" value="60" step="1" aria-describedby="sweepS">
+            <div class="bc-ends"><span>ignores</span><span>matches</span><span>overreacts</span></div>
+          </div>
+          <div class="bench-scale">
+            <div class="bs-track">
+              <span class="bs-ref" style="--x: .678"><em>best baseline</em></span>
+              <span class="bs-ref ours" style="--x: .851"><em>SCENARIO</em></span>
+              <span class="bs-mark live" id="sweepMark" style="--x: .5"><i></i><em id="sweepS" aria-live="polite">S = 0.50</em></span>
+            </div>
+            <div class="bs-ends"><span>0</span><span>1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESULTS ======================= -->
+<section class="sec sec-tint" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Results</h2>
+      <p class="lede">Set friction, bounciness or mass to a value and the generated motion lands where physics puts it, on three benchmarks and on real photos.</p>
+    </div>
+
+    <!-- headline numbers, all from the paper's experiments section -->
+    <ul class="stats wins" aria-label="Key results">
+      <li><b>0.851</b><span>sweep score: how closely the motion follows a parameter change</span><em>best baseline 0.678</em></li>
+      <li><b>94.4%</b><span>of judgments pick the heavier, bouncier or more slippery object from our videos</span><em>baselines at most 77.8%</em></li>
+      <li><b>&ge; 91.7%</b><span>prefer SCENARIO over every baseline, on physical fit and on visual quality</span><em>36 real-image sweeps</em></li>
+      <li><b>&frac14; FVD</b><span>and +3.8 dB object-region PSNR: control without giving up quality</span><em>vs. the strongest baseline</em></li>
+    </ul>
+
+    <div class="res-tabs seg" role="tablist" aria-label="Results">
+      <button class="active" data-res="teaser">Control</button>
+      <button data-res="b180">SCENARIO-Bench</button>
+      <button data-res="pcs">PhyCo-Sim</button>
+      <button data-res="pp">Physion++</button>
+      <button data-res="real">Real photos</button>
+    </div>
+    <div class="card res-card">
+      <figure class="res-pane active" data-pane="teaser">
+        <video src="static/videos/01_fig1_sweeps.mp4" muted loop playsinline preload="metadata" controls></video>
+        <figcaption>One first frame, one parameter swept: the generated motion follows every value of restitution, friction and mass.</figcaption>
+      </figure>
+      <!-- comparison panes are filled from CMP in main.js -->
+      <figure class="res-pane cmp" data-pane="b180"></figure>
+      <figure class="res-pane cmp" data-pane="pcs"></figure>
+      <figure class="res-pane cmp" data-pane="pp"></figure>
+      <figure class="res-pane cmp" data-pane="real"></figure>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-scroll">
+        <table class="tbl">
+          <caption>SCENARIO-Bench. Only SCENARIO follows the parameter change and keeps full-frame quality. <b>Bold</b> best, <u>underline</u> best baseline.</caption>
+          <thead>
+            <tr><th>Method</th><th>Control</th><th class="s-col">Sweep score ↑</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>FVD ↓</th><th>Obj. PSNR ↑</th><th>Obj. LPIPS ↓</th></tr>
+          </thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BIBTEX ======================= -->
+<section class="sec" id="bibtex">
+  <div class="wrap narrow">
+    <div class="sec-head">
+      <h2>BibTeX</h2>
+    </div>
+    <div class="card bib">
+      <button class="copy" id="copyBib">Copy</button>
+<pre id="bibText">@article{yue2026scenario,
+  title   = {SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance},
+  author  = {Yue, Conghan and Chen, Yuanjie and Fan, Songlin and Han, Yue and
+             Zhang, WeiYao and Luo, Chenchi and Chen, Zhineng},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">SCENARIO · Fudan University</footer>
+
+<script src="static/js/main.js?v=21"></script>
+<script src="static/js/morph.js?v=15"></script>
+</body>
+</html>
