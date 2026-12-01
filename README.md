@@ -37,9 +37,4 @@ Little-endian, in order: `envXyz float32[Ne*3]`, `objXyz float32[T*O*M*3]`,
 `envRgb uint8[Ne*3]`, `objRgb uint8[O*M*3]`. `<id>.json` holds `T, O, M, Ne, K, pivot, y_flip, fps`.
 To add a scene, export these four arrays and add a `<button class="case" data-case="<id>">` in `index.html`.
 
-## TODO before going public
-- Paper / arXiv buttons in the hero point to `#` (marked `data-todo`) and show a "Soon" badge.
-  To enable one: set its `href`, remove `aria-disabled="true"`, and delete the `.soon` span.
-- BibTeX entry is a placeholder until the arXiv ID exists.
-
 Local preview: any static server with HTTP Range support (e.g. `python -m http.server`).

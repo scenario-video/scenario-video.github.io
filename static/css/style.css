@@ -139,19 +139,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn .hf { font-size: 16px; line-height: 1; }
 .btn-primary { background: var(--scan); color: #04201c; border-color: var(--scan); }
 .btn-primary:hover { background: #7ff3df; border-color: #7ff3df; }
-/* links that are not public yet: visibly inactive, no hover lift */
-.btn[aria-disabled="true"],
-.btn[aria-disabled="true"]:hover {
-  cursor: default; transform: none;
-  color: rgba(238, 242, 248, .55);
-  background: rgba(255, 255, 255, .03);
-  border-style: dashed; border-color: rgba(255, 255, 255, .2);
-}
-.btn .soon {
-  margin-left: 2px; padding: 2px 7px; border-radius: 99px;
-  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4;
-  color: var(--scan); background: rgba(94, 234, 212, .12);
-}
 .scroll-cue { position: absolute; left: 50%; bottom: 32px; z-index: 2; transform: translateX(-50%); width: 24px; height: 38px; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, .35); }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--scan); animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(-2px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
@@ -488,7 +475,6 @@ h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 19px
   .affil { font-size: 14px; }
   .links { gap: 8px; }
   .btn { padding: 0 12px; }
-  .btn .soon { padding: 2px 6px; font-size: 10px; }
   .sec { padding-left: 16px; padding-right: 16px; }
   .sec-head { margin-bottom: 22px; }
   .steps { grid-template-columns: 1fr; }

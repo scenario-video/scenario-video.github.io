@@ -22,12 +22,6 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); navToggle.focus(); } });
   window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 
-  // placeholder links (paper / arXiv not public yet)
-  $$('[data-todo]').forEach(a => {
-    a.title = 'Coming soon';
-    a.addEventListener('click', e => { if (a.getAttribute('href') === '#') e.preventDefault(); });
-  });
-
   // ------------------------------------------------------------ data wall
   // 20 training-set clips (w01..w20), ranked by hue diversity + colourfulness
   // over ~1,500 sampled SCENARIO-Data videos, then hand-picked for distinct,
