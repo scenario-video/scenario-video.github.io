@@ -137,8 +137,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); }
 .btn svg { width: 17px; height: 17px; }
 .btn .hf { font-size: 16px; line-height: 1; }
-.btn-primary { background: var(--scan); color: #04201c; border-color: var(--scan); }
-.btn-primary:hover { background: #7ff3df; border-color: #7ff3df; }
 .scroll-cue { position: absolute; left: 50%; bottom: 32px; z-index: 2; transform: translateX(-50%); width: 24px; height: 38px; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, .35); }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--scan); animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(-2px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
